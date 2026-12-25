@@ -104,15 +104,15 @@ func SplitHostPort(u *url.URL) (host string, port uint16, err error) {
 }
 
 /*
-Determines if the given host string (either hostname or IP) references a loop back address.
-The following are considered loop back addresses:
+Determines if the given host string (either hostname or IP) references a loopback address.
+The following are considered loopback addresses:
 	* 127.0.0.1/8
 	* [::1]
 	* localhost
 Params:
 	host: Hostname or IP.
 Returns:
-	Returns true if the host references a loop back address, false otherwise.
+	Returns true if the host references a loopback address, false otherwise.
 */
 //noinspection SpellCheckingInspection
 func IsLoopbackHost(host string) bool {
@@ -135,7 +135,7 @@ Prefix the given rawURL string with a scheme.
 If a defaultScheme is provided, and no scheme exists for rawURL, it will be used.
 For example:
 	("test:8080", "https") -> "https://test:8080"
-	("https://8080", "gopher") -> "https://test:8080"
+	("https://test:8080", "gopher") -> "https://test:8080"
 	("test:8080", "") -> "//test:8080"
 Params:
 	rawURL: The raw URL as a string which may or may not have a scheme.

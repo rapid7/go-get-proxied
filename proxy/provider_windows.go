@@ -259,7 +259,7 @@ Params:
 	targetUrl: The URL the proxy is to be used for. (i.e. https://test.endpoint.rapid7.com)
 	autoProxyOptions: Use this to inform WinHTTP what route to take when doing the lookup (automatic detection, or automatic configuration URL)
 Returns:
-	Proxy, nil: A list of proxy was found
+	Proxy, nil: A list of proxies was found
 	nil, notFoundError: No proxy was found
 	nil, error: An error occurred
 */
@@ -343,7 +343,7 @@ func (p *providerWindows) parseProxyInfo(src string, protocol string, targetUrl 
 }
 
 /*
-Parse the lpszProxy into a list of proxy URL, represented as a list of string.
+Parse the lpszProxy into a list of proxy URLs, represented as a list of strings.
 For example:
 	("https", "1.2.3.4") -> ["1.2.3.4"]
 	("https", "https=1.2.3.4;http=4.5.6.7") -> ["1.2.3.4"]
@@ -354,7 +354,7 @@ Params:
 	protocol: The protocol of traffic the proxy is to be used for. (i.e. http, https, ftp, socks)
 	lpszProxy: The Lpwstr which represents the proxy value (if any). This value can be optionally separated by protocol.
 Returns:
-	string: The list of proxy URL (if any) from the lpszProxy value.
+	string: The list of proxy URLs (if any) from the lpszProxy value.
 */
 //noinspection SpellCheckingInspection
 func (p *providerWindows) parseLpszProxy(protocol string, lpszProxy string) []string {
